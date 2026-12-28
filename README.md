@@ -11,13 +11,13 @@ It uses a sliding window algorithm to determine at what point to send a hedging 
 Include the library in your dependencies:
 
 <!-- [[[cog
+# The last release's tag, or a placeholder until there is one.
 result = sp.run(
-    ["./gradlew", "-q", "printCurrentVersion"],
+    ["git", "describe", "--tags", "--abbrev=0"],
     capture_output=True,
     text=True,
-    check=True
 )
-version = result.stdout.strip()
+version = result.stdout.strip().removeprefix("v") if result.returncode == 0 else "<version>"
 cog.outl(f"""```groovy
 dependencies {{
     implementation 'eu.aylett:hedge:{version}'
@@ -26,7 +26,7 @@ dependencies {{
 ]]] -->
 ```groovy
 dependencies {
-    implementation 'eu.aylett:hedge:0.1.1'
+    implementation 'eu.aylett:hedge:<version>'
 }
 ```
 <!-- [[[end]]] -->
